@@ -1,0 +1,21 @@
+# Bauplan für Render.com – Render liest diese Datei und richtet Jarvis automatisch ein.
+services:
+  - type: web
+    name: jarvis
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 150
+    envVars:
+      - key: GEMINI_API_KEY      # trägst du bei Render selbst ein
+        sync: false
+      - key: JARVIS_PASSWORT     # dein Zugangscode fürs Handy – trägst du selbst ein
+        sync: false
+      - key: GEMINI_API_KEY_FREI # optional: Ersatzschlüssel ohne Abrechnung (Budget-Sperre)
+        sync: false
+      - key: OPENROUTER_API_KEY  # optional: andere KIs fragen – trägst du selbst ein
+        sync: false
+      - key: SECRET_KEY          # erzeugt Render automatisch
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
