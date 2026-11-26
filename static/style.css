@@ -1,0 +1,211 @@
+/* ================================================================
+   Jarvis Cockpit – Design A (Rot)
+   ================================================================ */
+:root {
+  --akzent: #ff3b2f;
+  --akzent-glow: rgba(255, 50, 40, .45);
+  --rand: #3a1210;
+  --text: #f2e9e8;
+  --text-leise: #b8a9a7;
+  --flaeche: #0a0202;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  font-family: 'Share Tech Mono', ui-monospace, monospace;
+}
+
+.cockpit {
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: radial-gradient(ellipse at 50% 30%, #1a0505 0%, #050101 55%, #000 100%);
+  overflow: hidden;
+}
+
+/* ---------- Kopf ---------- */
+.kopf { display: flex; justify-content: space-between; align-items: center; }
+.logo {
+  font-family: Orbitron, sans-serif; font-weight: 700; font-size: 20px;
+  letter-spacing: 6px; color: var(--akzent); text-shadow: 0 0 12px var(--akzent-glow);
+}
+.online { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px; color: var(--text-leise); }
+.punkt {
+  width: 8px; height: 8px; border-radius: 50%; background: #555;
+}
+.punkt.an { background: var(--akzent); box-shadow: 0 0 10px var(--akzent); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* ---------- Statusanzeigen ---------- */
+.anzeigen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.anzeige {
+  border: 1px solid var(--rand); border-radius: 6px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 1px; color: var(--text-leise);
+}
+.anzeige strong { color: var(--text); font-weight: normal; font-size: 13px; }
+
+/* ---------- Visualizer ---------- */
+.visualizer {
+  position: relative; flex: 0 0 110px;
+  border: 1px solid var(--rand); border-radius: 14px; background: var(--flaeche);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(255, 40, 30, .12);
+}
+.balken-reihe { display: flex; align-items: center; gap: 6px; height: 100px; }
+.balken {
+  width: 7px; border-radius: 4px; background: var(--akzent);
+  box-shadow: 0 0 12px var(--akzent);
+  transform: scaleY(.08); transform-origin: center;
+  transition: transform .25s ease;
+}
+.vis-label { position: absolute; bottom: 10px; left: 14px; font-size: 11px; letter-spacing: 2px; color: var(--text-leise); }
+
+/* Lauflicht-Streifen */
+.sweep {
+  position: absolute; top: 0; left: -30%; width: 30%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 60, 40, .10), transparent);
+  animation: sweep 2.4s linear infinite;
+}
+@keyframes sweep { to { left: 100%; } }
+
+/* Zustände */
+.visualizer.spricht .balken { animation: puls 1s ease-in-out infinite; }
+.visualizer.hoert .balken   { animation: puls 1.8s ease-in-out infinite; opacity: .65; }
+.visualizer.denkt .balken   { animation: welle 1.2s ease-in-out infinite; }
+@keyframes puls  { 0%, 100% { transform: scaleY(.15); } 50% { transform: scaleY(1); } }
+@keyframes welle { 0%, 100% { transform: scaleY(.1); } 50% { transform: scaleY(.45); } }
+
+/* ---------- Verlauf ---------- */
+.verlauf {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  font-size: 15px; line-height: 1.5; padding-right: 4px;
+}
+.nachricht-nutzer {
+  align-self: flex-end; max-width: 82%;
+  background: #1c0907; border: 1px solid var(--rand);
+  border-radius: 12px 12px 2px 12px; padding: 10px 12px;
+}
+.nachricht-jarvis {
+  max-width: 92%; border-left: 2px solid var(--akzent); padding: 2px 0 2px 12px;
+}
+.nachricht-jarvis p { margin: 0 0 8px; }
+.nachricht-jarvis p:last-child { margin-bottom: 0; }
+.nachricht-fehler { border-left-color: #ffb000; color: #ffd27a; }
+.quellen { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.quellen a {
+  font-size: 11px; color: var(--text-leise); text-decoration: none;
+  border: 1px solid var(--rand); border-radius: 4px; padding: 3px 7px;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.quellen a:hover { color: var(--text); border-color: var(--akzent); }
+
+/* ---------- Schnellknöpfe ---------- */
+.schnell { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.schnell button {
+  height: 44px; background: transparent; border: 1px solid var(--rand); border-radius: 8px;
+  color: var(--text); font-family: inherit; font-size: 11px; letter-spacing: 1px; cursor: pointer;
+}
+.schnell button:hover, .schnell button:focus-visible { border-color: var(--akzent); outline: none; }
+.schnell button.aus { color: var(--text-leise); }
+
+/* ---------- Eingabe ---------- */
+.eingabe { display: flex; gap: 8px; }
+.eingabe input {
+  flex: 1; height: 48px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: 8px;
+  color: var(--text); font-family: inherit; font-size: 15px; padding: 0 14px;
+}
+.eingabe input:focus { outline: none; border-color: var(--akzent); }
+.senden {
+  width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--rand);
+  background: transparent; color: var(--akzent); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.senden svg, .mikro svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Mikrofon ---------- */
+.mikro-bereich { display: flex; justify-content: center; }
+.mikro {
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 2px solid var(--akzent); color: var(--akzent);
+  background: radial-gradient(circle, #3a0a07 0%, #120302 70%);
+  box-shadow: 0 0 24px var(--akzent-glow);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.mikro svg { width: 30px; height: 30px; }
+.mikro.aktiv { background: var(--akzent); color: #000; box-shadow: 0 0 40px var(--akzent); }
+.mikro:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ---------- Stimm-Menü ---------- */
+.anzeige-knopf { background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+.anzeige-knopf:hover, .anzeige-knopf:focus-visible { border-color: var(--akzent); outline: none; }
+.stimme-panel {
+  border: 1px solid var(--akzent); border-radius: 10px; background: var(--flaeche);
+  padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 1px;
+  color: var(--text-leise); box-shadow: 0 0 24px rgba(255, 40, 30, .15);
+}
+.stimme-panel[hidden] { display: none; }
+.stimme-panel output { color: var(--text); margin-left: 6px; }
+.stimme-panel select {
+  height: 44px; background: #000; color: var(--text); border: 1px solid var(--rand); border-radius: 6px;
+  font-family: inherit; font-size: 14px; padding: 0 10px;
+}
+.stimme-panel input[type="range"] { accent-color: var(--akzent); width: 100%; }
+.panel-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.panel-knoepfe button {
+  height: 44px; background: transparent; border: 1px solid var(--rand); border-radius: 8px;
+  color: var(--text); font-family: inherit; font-size: 12px; letter-spacing: 1px; cursor: pointer;
+}
+.panel-knoepfe button:hover { border-color: var(--akzent); }
+.panel-gruppe { display: flex; flex-direction: column; gap: 8px; }
+.panel-gruppe[hidden] { display: none; }
+/* Live-Modus: Balken folgen der echten Stimme statt einer Animation */
+.visualizer.live .balken { animation: none !important; transition: transform .06s linear; }
+.panel-hinweis { margin: 4px 0 0; font-size: 11px; line-height: 1.5; letter-spacing: 0; }
+
+.nur-screenreader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Laptop: etwas mehr Platz */
+@media (min-height: 900px) {
+  .visualizer { flex-basis: 150px; }
+  .balken-reihe { height: 130px; }
+  .weltkarte { flex-basis: 220px; }
+}
+
+/* ---------- Weltkarte ---------- */
+.weltkarte {
+  flex: 0 0 165px; display: flex; flex-direction: column;
+  border: 1px solid var(--rand); border-radius: 14px; overflow: hidden; background: #050101;
+  box-shadow: inset 0 0 30px rgba(255, 40, 30, .10);
+}
+.karte-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 12px; font-size: 11px; letter-spacing: 2px; color: var(--text-leise);
+  border-bottom: 1px solid var(--rand);
+}
+.karte-kopf a { color: var(--akzent); text-decoration: none; }
+.karte-kopf a:hover { text-decoration: underline; }
+#karte { flex: 1; min-height: 0; background: #050101; }
+.weltkarte .leaflet-container { background: #050101; font-family: inherit; }
+.weltkarte .leaflet-tile-pane { filter: sepia(.7) hue-rotate(-35deg) saturate(1.8) brightness(.85); }
+.weltkarte .leaflet-control-attribution {
+  background: rgba(0,0,0,.6); color: #8a7a78; font-size: 9px;
+}
+.weltkarte .leaflet-control-attribution a { color: #b8a9a7; }
+.leaflet-tooltip {
+  background: #0a0202; color: var(--text); border: 1px solid var(--akzent);
+  font-family: 'Share Tech Mono', monospace; font-size: 12px; box-shadow: 0 0 12px var(--akzent-glow);
+}
+.leaflet-tooltip-top:before { border-top-color: var(--akzent); }
+.brennpunkt { filter: drop-shadow(0 0 4px #ff3b2f); cursor: pointer; }
+.brennpunkt.heiss { animation: punkt-puls 1.6s ease-in-out infinite; }
+@keyframes punkt-puls { 0%, 100% { stroke-width: 1; stroke-opacity: 1; } 50% { stroke-width: 8; stroke-opacity: .25; } }

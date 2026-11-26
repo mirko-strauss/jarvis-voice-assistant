@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>J.A.R.V.I.S.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cockpit">
+
+    <!-- Kopfzeile -->
+    <header class="kopf">
+      <div class="logo">J.A.R.V.I.S.</div>
+      <div class="online"><span class="punkt" id="statusPunkt"></span><span id="statusText">START …</span></div>
+    </header>
+
+    <!-- Statusanzeigen -->
+    <section class="anzeigen" aria-label="Status">
+      <div class="anzeige"><span>MODUS</span><strong id="anzeigeModus">BEREIT</strong></div>
+      <div class="anzeige"><span>WEB</span><strong id="anzeigeWeb">AKTIV</strong></div>
+      <button type="button" class="anzeige anzeige-knopf" id="stimmeMenueKnopf" aria-expanded="false" aria-controls="stimmePanel">
+        <span>STIMME ⚙</span><strong id="anzeigeStimme">AN</strong>
+      </button>
+    </section>
+
+    <!-- Stimm-Einstellungen (aufklappbar) -->
+    <section class="stimme-panel" id="stimmePanel" hidden>
+      <label for="engineAuswahl">STIMM-ART</label>
+      <select id="engineAuswahl">
+        <option value="gemini">Google KI-Stimme (am echtesten)</option>
+        <option value="edge">Microsoft Neural-Stimme</option>
+        <option value="ki">Thorsten (nur Mac)</option>
+        <option value="mac">Geräte-Stimme (Handy/Mac)</option>
+      </select>
+
+      <div id="serverStimmeBereich" class="panel-gruppe">
+        <label for="serverStimmeAuswahl">STIMME</label>
+        <select id="serverStimmeAuswahl"></select>
+      </div>
+
+      <div id="macStimmeBereich" class="panel-gruppe" hidden>
+        <label for="stimmeAuswahl">GERÄTE-STIMME</label>
+        <select id="stimmeAuswahl"></select>
+      </div>
+
+      <label for="effektRegler">SCI-FI-EFFEKT <output id="effektWert">20%</output></label>
+      <input type="range" id="effektRegler" min="0" max="1" step="0.05" value="0.2">
+
+      <label for="tempoRegler">TEMPO <output id="tempoWert">1.00</output></label>
+      <input type="range" id="tempoRegler" min="0.7" max="1.5" step="0.05" value="1">
+
+      <label for="hoeheRegler">TONHÖHE <output id="hoeheWert">1.00</output></label>
+      <input type="range" id="hoeheRegler" min="0.75" max="1.25" step="0.01" value="1">
+
+      <div class="panel-knoepfe">
+        <button type="button" id="stimmeTesten">ANHÖREN</button>
+        <button type="button" id="stimmePanelZu">FERTIG</button>
+      </div>
+    </section>
+
+    <!-- Sprachanzeige mit pulsierenden Balken -->
+    <section class="visualizer" id="visualizer" aria-hidden="true">
+      <div class="sweep"></div>
+      <div class="balken-reihe" id="balkenReihe"></div>
+      <div class="vis-label" id="visLabel">SPRACHAUSGABE</div>
+    </section>
+
+    <!-- Weltkarte mit Brennpunkten aus den Nachrichten -->
+    <section class="weltkarte" aria-label="Weltlage">
+      <div class="karte-kopf">
+        <span>WELTLAGE · <span id="karteStatus">LÄDT …</span></span>
+        <a href="https://www.worldmonitor.app" target="_blank" rel="noopener">VOLLBILD ↗</a>
+      </div>
+      <div id="karte"></div>
+    </section>
+
+    <!-- Gesprächsverlauf -->
+    <section class="verlauf" id="verlauf" aria-live="polite"></section>
+
+    <!-- Schnellknöpfe -->
+    <nav class="schnell" aria-label="Schnellbefehle">
+      <button type="button" data-befehl="Guten Morgen">BRIEFING</button>
+      <button type="button" data-befehl="Was ist heute weltpolitisch wichtig? Die 3 wichtigsten Themen, weltweit und kritisch verglichen.">NEWS</button>
+      <button type="button" data-vorlage="Faktencheck: ">PRÜFEN</button>
+      <button type="button" id="stimmeKnopf">STIMME</button>
+    </nav>
+
+    <!-- Eingabe -->
+    <form class="eingabe" id="eingabeForm" autocomplete="off">
+      <label for="eingabeFeld" class="nur-screenreader">Nachricht an Jarvis</label>
+      <input id="eingabeFeld" type="text" placeholder="Schreiben oder Mikrofon drücken …">
+      <button type="submit" aria-label="Senden" class="senden">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <div class="mikro-bereich">
+      <button type="button" id="mikroKnopf" class="mikro" aria-label="Sprechen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+    </div>
+
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
