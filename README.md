@@ -3,6 +3,16 @@
 A personal voice assistant in the browser: you speak or type, Jarvis answers out loud – using live data from real tools instead of guessing.
 Built with **Python/Flask** and **Google Gemini** (function calling). The interface is in German and installable on a phone as a web app.
 
+![J.A.R.V.I.S. – cockpit with world map and chat](screenshots/jarvis-vorschau.jpg)
+
+## Screenshots
+
+| Start with world map | Spoken answer |
+|---|---|
+| ![Start screen with world map](screenshots/1-start-weltkarte.jpg) | ![Answer with voice output](screenshots/2-antwort-sprachausgabe.jpg) |
+| **World situation / hotspots** | **Voice settings** |
+| ![World news hotspots](screenshots/3-weltlage-brennpunkt.jpg) | ![Voice settings](screenshots/4-stimme-einstellungen.jpg) |
+
 ## What it does
 
 - **Voice in, voice out** – speech recognition in the browser, spoken answers with an adjustable "sci-fi" voice (speed, pitch, effect)
